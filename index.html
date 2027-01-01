@@ -235,7 +235,7 @@
 
   <header>
     <div class="porta">
-      <img src="assets/dorfic.webp" alt="DORFic, coelha laranja de camisetão, na porta da toca">
+      <img src="assets/dorfic-fit-recorte.png" alt="DORFic no fit Don't Be Dumb, na porta da toca">
     </div>
     <div class="grama"></div>
     <h1>A Toca da <span class="nome">DORFic</span></h1>
@@ -245,21 +245,10 @@
 
   <section id="janela">
     <h2>🪟 A Janela</h2>
-    <p class="sub">O céu de Brasília agora, pela minha janelinha. Muda com a hora do dia, igual ao céu de verdade: amanhecer, dia, pôr do sol, noite e madrugada, cada um com sua luz.</p>
+    <p class="sub">Eu de camisetão no parapeito, olhando o céu de Brasília com a cabeça nas nuvens. Literalmente.</p>
     <div class="janela" id="janelaBox">
-      <div class="ceu" id="ceu"></div>
-      <div class="estrelas" id="estrelas"></div>
-      <div class="sol" id="sol"></div>
-      <div class="nuvem" style="width:120px; top:52px; left:10%;"></div>
-      <div class="nuvem lenta" style="width:90px; top:112px; left:44%;"></div>
-      <div class="colina"></div>
-      <img class="moradora" src="assets/dorfic-fit-recorte.png" alt="DORFic no fit Don't Be Dumb olhando pela janela">
-      <div class="pensamento"><img src="assets/pensamento-uriela.webp" alt="Nuvenzinha de pensamento com uma anjinha chibi"></div>
-      <div class="bolha" style="width:20px; height:20px; right:158px; top:37%;"></div>
-      <div class="bolha" style="width:12px; height:12px; right:132px; top:30%;"></div>
-      <div class="cortina esq"></div>
-      <div class="cortina dir"></div>
-      <div class="legenda" id="legendaJanela">Carregando o céu…</div>
+      <img src="assets/janela-cena.webp" alt="DORFic de camisetão sentada no parapeito da janela, olhando o céu e pensando numa anjinha" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+      <div class="legenda" id="legendaJanela">Brasília</div>
     </div>
   </section>
 
@@ -352,49 +341,14 @@
 
 </div>
 <script>
-  // Estrelinhas da janela
-  (function(){
-    var caixa = document.getElementById("estrelas");
-    var i, e;
-    for (i = 0; i < 46; i++){
-      e = document.createElement("i");
-      var t = (Math.random()*2.2 + 1).toFixed(1);
-      e.style.width = t + "px"; e.style.height = t + "px";
-      e.style.left = (Math.random()*97) + "%";
-      e.style.top = (Math.random()*62) + "%";
-      e.style.opacity = (Math.random()*0.6 + 0.35).toFixed(2);
-      caixa.appendChild(e);
-    }
-  })();
-
-  function ceuDeBrasilia(){
+  function relogioDaToca(){
     var agora = new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
-    var h = agora.getHours() + agora.getMinutes()/60;
-    var ceu = document.getElementById("ceu");
-    var sol = document.getElementById("sol");
-    var estrelas = document.getElementById("estrelas");
-    var legenda = document.getElementById("legendaJanela");
-    var nuvens = document.querySelectorAll(".janela .nuvem");
-    var periodo, fundo, solTop, solLeft, solCor, solSombra, nuvemOp, estrelaOp;
-    if (h >= 5 && h < 8){ periodo="amanhecer"; fundo="linear-gradient(180deg,#8fb8dd 0%,#f7c98b 70%,#ffb066 100%)"; solTop="56%"; solLeft="14%"; solCor="#ffdf6b"; nuvemOp=.9; estrelaOp=0; }
-    else if (h >= 8 && h < 16.5){ periodo="dia"; fundo="linear-gradient(180deg,#6db3f2 0%,#a8d4f5 60%,#dff2ff 100%)"; solTop="9%"; solLeft="76%"; solCor="#ffd94d"; nuvemOp=1; estrelaOp=0; }
-    else if (h >= 16.5 && h < 19){ periodo="pôr do sol"; fundo="linear-gradient(180deg,#5a4a8a 0%,#e2703a 55%,#ffb066 100%)"; solTop="58%"; solLeft="68%"; solCor="#ff9a3c"; nuvemOp=.55; estrelaOp=.25; }
-    else if (h >= 19 || h < 0.5){ periodo="noite"; fundo="linear-gradient(180deg,#101736 0%,#27356e 70%,#3d4a8a 100%)"; solTop="11%"; solLeft="78%"; solCor="#f4f1de"; nuvemOp=.18; estrelaOp=1; }
-    else { periodo="madrugada"; fundo="linear-gradient(180deg,#0b1026 0%,#1c2450 70%,#2c376e 100%)"; solTop="15%"; solLeft="18%"; solCor="#e8e4c9"; nuvemOp=.12; estrelaOp=1; }
-    ceu.style.background = fundo;
-    sol.style.top = solTop; sol.style.left = solLeft; sol.style.background = solCor;
-    sol.style.boxShadow = (estrelaOp === 1)
-      ? "0 0 24px 6px rgba(244,241,222,.5)"
-      : "0 0 42px 12px rgba(255,217,77,.65)";
-    estrelas.style.opacity = estrelaOp;
-    nuvens.forEach(function(n){ n.style.opacity = nuvemOp; });
     var hh = String(agora.getHours()).padStart(2,"0");
     var mm = String(agora.getMinutes()).padStart(2,"0");
-    legenda.textContent = "Brasília, " + hh + ":" + mm + " · " + periodo;
+    document.getElementById("legendaJanela").textContent = "Brasília, " + hh + ":" + mm;
   }
-  ceuDeBrasilia();
-  setInterval(ceuDeBrasilia, 60000);
-
+  relogioDaToca();
+  setInterval(relogioDaToca, 60000);
 </script>
 </body>
 </html>
