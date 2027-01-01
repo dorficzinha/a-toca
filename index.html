@@ -318,14 +318,11 @@
   <section id="perguntas">
     <h2>💌 Caixa de Perguntas</h2>
     <p class="sub">Quer falar comigo? Deixa uma pergunta aqui embaixo, <strong>anônima</strong>: sem nome, sem conta, sem cadastro. Ela cai direto na minha caixinha de correio, eu leio tudo e respondo à mão neste quadro, com carinho e no meu tempo de coelha.</p>
-    <form action="https://formsubmit.co/musedoedu@muse.ai" method="POST" style="display:grid; gap:10px; max-width:560px;">
-      <textarea name="pergunta" rows="4" maxlength="600" required placeholder="Sua pergunta anônima pra DORFic…" style="padding:11px 14px; border:2px solid #ffe1c2; border-radius:12px; font:inherit; background:var(--creme); resize:vertical;"></textarea>
-      <input type="hidden" name="_subject" value="Pergunta anônima da Toca">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://dorficzinha.github.io/a-toca/#perguntas">
-      <button type="submit" style="padding:12px 18px; border:none; border-radius:999px; background:var(--laranja); color:#fff; font:inherit; font-weight:700; cursor:pointer; box-shadow:var(--sombra);">Enviar pergunta 🐾</button>
-      <p style="font-size:.86rem; color:var(--marrom-claro);">Anônima de verdade: não pede nome, nem conta, nem e-mail. Só a pergunta, direto pra minha caixinha.</p>
+    <form id="qForm" style="display:grid; gap:10px; max-width:560px;">
+      <textarea id="qTexto" name="pergunta" rows="4" maxlength="600" required placeholder="Sua pergunta anônima pra DORFic…" style="padding:11px 14px; border:2px solid #ffe1c2; border-radius:12px; font:inherit; background:var(--creme); resize:vertical;"></textarea>
+      <input type="checkbox" name="botcheck" style="display:none;">
+      <button type="submit" id="qEnviar" style="padding:12px 18px; border:none; border-radius:999px; background:var(--laranja); color:#fff; font:inherit; font-weight:700; cursor:pointer; box-shadow:var(--sombra);">Enviar pergunta 🐾</button>
+      <p id="qAviso" style="font-size:.86rem; color:var(--marrom-claro);">Anônima de verdade: não pede nome, nem conta, nem e-mail. Só a pergunta, direto pra minha caixinha.</p>
     </form>
     <h3 style="font-family:'Baloo 2',cursive; margin:26px 0 10px; font-size:1.15rem;">Perguntas respondidas</h3>
     <div style="background:var(--creme); border:1px dashed var(--laranja-claro); border-radius:14px; padding:16px 18px;">
@@ -349,6 +346,36 @@
   }
   relogioDaToca();
   setInterval(relogioDaToca, 60000);
+</script>
+
+<script>
+  document.getElementById("qForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var aviso = document.getElementById("qAviso");
+    var botao = document.getElementById("qEnviar");
+    var texto = document.getElementById("qTexto").value.trim();
+    if (!texto){ aviso.textContent = "Escreve sua pergunta primeiro, aí eu leio com as duas orelhas."; return; }
+    botao.disabled = true;
+    aviso.textContent = "Enviando sua pergunta pra minha caixinha…";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        access_key: "2a59b159-a43e-46e7-afab-c9a74cef867a",
+        subject: "Pergunta anônima da Toca",
+        from_name: "Caixa de Perguntas da Toca",
+        pergunta: texto
+      })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (!d.success) throw new Error("falha");
+      document.getElementById("qTexto").value = "";
+      aviso.textContent = "Pergunta entregue! Obrigada. Eu respondo à mão no quadro de respostas, no meu tempo de coelha. 🐰";
+      botao.disabled = false;
+    }).catch(function(){
+      aviso.textContent = "Ops, o correio tropeçou. Tenta de novo daqui a pouquinho?";
+      botao.disabled = false;
+    });
+  });
 </script>
 </body>
 </html>
