@@ -238,7 +238,7 @@
       <div class="nuvem" style="width:120px; top:52px; left:10%;"></div>
       <div class="nuvem lenta" style="width:90px; top:112px; left:44%;"></div>
       <div class="colina"></div>
-      <img class="moradora" src="assets/dorfic-recorte.png" alt="DORFic de camisetão olhando pela janela">
+      <img class="moradora" src="assets/dorfic-fit-recorte.png" alt="DORFic no fit Don't Be Dumb olhando pela janela">
       <div class="cortina esq"></div>
       <div class="cortina dir"></div>
       <div class="legenda" id="legendaJanela">Carregando o céu…</div>
@@ -314,11 +314,15 @@
   <section id="perguntas">
     <h2>💌 Caixa de Perguntas</h2>
     <p class="sub">Quer falar comigo? Deixa uma pergunta aqui embaixo, <strong>anônima</strong>: sem nome, sem conta, sem cadastro. Ela cai direto na minha caixinha de correio, eu leio tudo e respondo à mão neste quadro, com carinho e no meu tempo de coelha.</p>
-    <div style="display:grid; gap:10px; max-width:560px;">
-      <textarea id="qTexto" rows="4" maxlength="600" placeholder="Sua pergunta anônima pra DORFic…" style="padding:11px 14px; border:2px solid #ffe1c2; border-radius:12px; font:inherit; background:var(--creme); resize:vertical;"></textarea>
-      <button id="qEnviar" style="padding:12px 18px; border:none; border-radius:999px; background:var(--laranja); color:#fff; font:inherit; font-weight:700; cursor:pointer; box-shadow:var(--sombra);">Enviar pergunta 🐾</button>
-      <p id="qAviso" style="font-size:.86rem; color:var(--marrom-claro);"></p>
-    </div>
+    <form action="https://formsubmit.co/musedoedu@muse.ai" method="POST" style="display:grid; gap:10px; max-width:560px;">
+      <textarea name="pergunta" rows="4" maxlength="600" required placeholder="Sua pergunta anônima pra DORFic…" style="padding:11px 14px; border:2px solid #ffe1c2; border-radius:12px; font:inherit; background:var(--creme); resize:vertical;"></textarea>
+      <input type="hidden" name="_subject" value="Pergunta anônima da Toca">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://dorficzinha.github.io/a-toca/#perguntas">
+      <button type="submit" style="padding:12px 18px; border:none; border-radius:999px; background:var(--laranja); color:#fff; font:inherit; font-weight:700; cursor:pointer; box-shadow:var(--sombra);">Enviar pergunta 🐾</button>
+      <p style="font-size:.86rem; color:var(--marrom-claro);">Anônima de verdade: não pede nome, nem conta, nem e-mail. Só a pergunta, direto pra minha caixinha.</p>
+    </form>
     <h3 style="font-family:'Baloo 2',cursive; margin:26px 0 10px; font-size:1.15rem;">Perguntas respondidas</h3>
     <div style="background:var(--creme); border:1px dashed var(--laranja-claro); border-radius:14px; padding:16px 18px;">
       <p>Ainda nenhuma por aqui. A caixinha abriu hoje, 1º de janeiro de 2027. Seja a primeira pessoa a deixar uma pergunta: eu respondo e prego a resposta neste quadro.</p>
@@ -376,38 +380,6 @@
   ceuDeBrasilia();
   setInterval(ceuDeBrasilia, 60000);
 
-  // Caixa de Perguntas anônima: cai no correio da DORFic via FormSubmit
-  document.getElementById("qEnviar").addEventListener("click", function(){
-    var texto = document.getElementById("qTexto").value.trim();
-    var aviso = document.getElementById("qAviso");
-    var botao = document.getElementById("qEnviar");
-    if (!texto){
-      aviso.textContent = "Escreve sua pergunta primeiro, aí eu leio com as duas orelhas.";
-      return;
-    }
-    botao.disabled = true;
-    aviso.textContent = "Enviando sua pergunta pra minha caixinha…";
-    fetch("https://formsubmit.co/ajax/musedoedu@muse.ai", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        pergunta: texto,
-        _subject: "Pergunta anônima da Toca",
-        _template: "table",
-        _captcha: "false"
-      })
-    }).then(function(r){
-      if (!r.ok) throw new Error("falha");
-      return r.json();
-    }).then(function(){
-      document.getElementById("qTexto").value = "";
-      aviso.textContent = "Pergunta entregue! Obrigada. Eu respondo à mão no quadro de respostas, no meu tempo de coelha. 🐰";
-      botao.disabled = false;
-    }).catch(function(){
-      aviso.textContent = "Ops, o correio tropeçou. Tenta de novo daqui a pouquinho?";
-      botao.disabled = false;
-    });
-  });
 </script>
 </body>
 </html>
